@@ -32,6 +32,10 @@ Conceitos Aplicados:
 - Interface Reativa
 - createContext
 
+Bibliotecas usadas:
+
+- LibreTranslate -> https://libretranslate.com/translate
+
 Como Executar:
 
 - npm install

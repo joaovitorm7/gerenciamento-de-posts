@@ -1,54 +1,92 @@
 .home {
-  flex-grow: 1;
-  padding: 3rem 1rem;
+  min-height: calc(100vh - 80px); /* Subtrai altura da navbar */
+  padding: var(--espaco-2xl) var(--espaco-md);
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+    var(--cor-fundo);
 }
 
 .home-header {
-  max-width: 1200px;
-  margin: 0 auto 3rem;
   text-align: center;
+  margin-bottom: var(--espaco-2xl);
+}
+
+.home-hero {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.home-icon {
+  color: var(--cor-primaria);
+  margin-bottom: var(--espaco-lg);
+  display: flex;
+  justify-content: center;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
 }
 
 .home-title {
-  font-size: 2.5rem;
-  color: var(--cor-primaria);
-  margin-bottom: 0.5rem;
-  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--cor-texto);
+  margin-bottom: var(--espaco-md);
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .home-subtitle {
-  font-size: 1.1rem;
-  color: var(--cor-texto-claro);
+  font-size: 1.125rem;
+  color: var(--cor-texto-secundario);
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
 }
 
 .posts-grid {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--espaco-xl);
 }
 
 .loading {
-  text-align: center;
-  font-size: 1.2rem;
-  color: var(--cor-texto-claro);
-  padding: 3rem;
-  animation: pulse 1.5s infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-md);
+  padding: var(--espaco-2xl);
+  color: var(--cor-texto-secundario);
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+.loading-spinner {
+  animation: spin 1s linear infinite;
 }
 
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsivo */
 @media (max-width: 768px) {
-  .home-title {
-    font-size: 1.8rem;
+  .home {
+    padding: var(--espaco-xl) var(--espaco-sm);
   }
-
+  
   .posts-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: var(--espaco-lg);
+  }
+  
+  .home-title {
+    font-size: 2rem;
   }
 }
