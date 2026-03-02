@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTheme } from "../contexts/ThemeContext";
-import { Home, Plus, Moon, Sun,BookOpen } from "lucide-react"; 
+import { Home, Plus, Moon, Sun, BookOpen } from "lucide-react"; 
 import "../styles/Navbar.css";
 
 function Navbar() {

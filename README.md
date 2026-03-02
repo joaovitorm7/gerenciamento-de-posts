@@ -34,7 +34,7 @@ Conceitos Aplicados:
 
 Bibliotecas usadas:
 
-- LibreTranslate -> https://libretranslate.com/translate
+- Biblioteca de icons: npm install react-icons lucide-react
 
 Como Executar:
 

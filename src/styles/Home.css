@@ -75,6 +75,88 @@
   to { transform: rotate(360deg); }
 }
 
+/* ===== CONTROLES DE ORDENAÇÃO ===== */
+.home-controls {
+  max-width: 1200px;
+  margin: 0 auto var(--espaco-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+  padding: var(--espaco-md);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--borda-lg);
+  box-shadow: var(--sombra-sm);
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-weight: 600;
+  color: var(--cor-texto);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.sort-select {
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--borda-md);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transicao);
+  font-size: 0.875rem;
+}
+
+.sort-select:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-superficie-hover);
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.sort-buttons {
+  display: flex;
+  gap: var(--espaco-sm);
+  margin-left: auto;
+}
+
+.sort-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--borda-md);
+  background: var(--cor-superficie);
+  color: var(--cor-texto-secundario);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transicao);
+  font-size: 0.875rem;
+}
+
+.sort-btn:hover {
+  color: var(--cor-texto);
+  border-color: var(--cor-primaria);
+  background: var(--cor-superficie-hover);
+}
+
+.sort-btn.active {
+  background: var(--cor-primaria);
+  color: white;
+  border-color: var(--cor-primaria);
+}
+
+.sort-btn.active:hover {
+  background: var(--cor-primaria-hover);
+}
+
 /* Responsivo */
 @media (max-width: 768px) {
   .home {
@@ -88,5 +170,26 @@
   
   .home-title {
     font-size: 2rem;
+  }
+
+   /* ===== NOVO: Responsividade dos controles ===== */
+  .home-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort-select {
+    width: 100%;
+  }
+
+  .sort-buttons {
+    width: 100%;
+    margin-left: 0;
+    flex-direction: row;
+  }
+
+  .sort-btn {
+    flex: 1;
+    justify-content: center;
   }
 }

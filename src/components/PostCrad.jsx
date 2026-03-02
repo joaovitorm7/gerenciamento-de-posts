@@ -3,12 +3,14 @@ import { User, Calendar, ArrowRight } from "lucide-react";
 import "../styles/PostCard.css";
 
 function PostCard({ post }) {
-    // Formatar data (usando timestamp como base)
-    const formatDate = (id) => {
-        const date = new Date(Date.now() - (id * 100000)); // Simulação de data
-        return date.toLocaleDateString('pt-BR', { 
-            day: 'numeric', 
-            month: 'short' 
+    // Formatar data usando createdAt
+    const formatDate = (ts) => {
+        if (!ts) return '—';
+        const date = typeof ts === 'number' ? new Date(ts) : new Date(ts);
+        if (isNaN(date.getTime())) return '—';
+        return date.toLocaleString('pt-BR', { 
+            dateStyle: 'short',
+            timeStyle: 'short'
         });
     };
 
@@ -22,7 +24,7 @@ function PostCard({ post }) {
                     </div>
                     <div className="post-card-date">
                         <Calendar size={14} />
-                        <span>{formatDate(post.id)}</span>
+                        <span>{formatDate(post.createdAt)}</span>
                     </div>
                 </div>
             </div>

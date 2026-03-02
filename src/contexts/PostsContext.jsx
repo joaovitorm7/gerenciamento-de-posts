@@ -21,8 +21,9 @@ export function PostsProvider({ children }) {
     const addLocalPost = (post) => {
         const newPost = {
             ...post,
-            id: Date.now(), // Gera um ID único baseado no timestamp
-            userId: 1
+            id: Date.now(),
+            userId: post.userId ?? 1,
+            createdAt: Date.now()
         };
         setLocalPosts(prev => [newPost, ...prev]);
         return newPost;

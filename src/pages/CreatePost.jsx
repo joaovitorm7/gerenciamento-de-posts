@@ -27,8 +27,10 @@ function CreatePost() {
         const newPost = {
             title,
             body,
-            userId: 1
+            userId: 1,
+            createdAt: Date.now()
         };
+        addLocalPost(newPost);
 
         try {
             const response = await createPost(newPost);
