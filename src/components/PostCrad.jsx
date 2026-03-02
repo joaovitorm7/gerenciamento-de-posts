@@ -41,11 +41,6 @@ function PostCard({ post }) {
                 <h3 className="post-card-title">{post.title}</h3>
                 <p className="post-card-excerpt">{post.body}</p>
             </div>
-            
-            <Link to={`/post/${post.id}`} className="post-card-link">
-                <span>Ler mais</span>
-                <ArrowRight size={16} />
-            </Link>
 
             <div className="post-card-actions">
                 <Link to={`/post/${post.id}`} className="post-card-link">
