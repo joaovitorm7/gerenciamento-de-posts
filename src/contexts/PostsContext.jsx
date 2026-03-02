@@ -29,8 +29,14 @@ export function PostsProvider({ children }) {
         return newPost;
     };
 
+    // Função para deletar um post localmente
+    const deleteLocalPost = (postId) => {
+        setLocalPosts(prev => prev.filter(post => post.id !== postId));
+    }; 
+
+
     return (
-        <PostsContext.Provider value={{ localPosts, addLocalPost }}>
+        <PostsContext.Provider value={{ localPosts, addLocalPost, deleteLocalPost }}>
             {children}
         </PostsContext.Provider>
     );

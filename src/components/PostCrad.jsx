@@ -1,8 +1,16 @@
 import { Link } from "react-router-dom";
-import { User, Calendar, ArrowRight } from "lucide-react";
+import { User, Calendar, ArrowRight, Trash2 } from "lucide-react";
+import { usePosts } from "../contexts/PostsContext";
 import "../styles/PostCard.css";
 
 function PostCard({ post }) {
+
+    const { deleteLocalPost } = usePosts();
+
+    const handleDelete = (postId) => {
+        deleteLocalPost(postId);
+    };
+
     // Formatar data usando createdAt
     const formatDate = (ts) => {
         if (!ts) return '—';
@@ -38,6 +46,26 @@ function PostCard({ post }) {
                 <span>Ler mais</span>
                 <ArrowRight size={16} />
             </Link>
+
+            <div className="post-card-actions">
+                <Link to={`/post/${post.id}`} className="post-card-link">
+                    <span>Ler mais</span>
+                    <ArrowRight size={16} />
+                </Link>
+
+                <button
+                    onClick={() => {
+                        if (confirm('Tem certeza que deseja deletar este post?')) {
+                            handleDelete(post.id);
+                        }
+                    }}
+                    className="post-card-delete"
+                    title="Deletar post"
+                >
+                    <Trash2 size={16} />
+                </button>
+            </div>
+
         </article>
     );
 }
